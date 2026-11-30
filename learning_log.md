@@ -46,6 +46,13 @@ Referential Integrity is rule for foreign keys such that it prevents orpaned rec
 
 Using a surrogate key as the primary key keeps foreign keys small and stable, so updates to business attributes don't ripple across child tables.We can still add UNIQUE constraint on a natural key to stop duplicates without making it the foreign key target
 
-## 27/11/26 1 hours
+## 27/11/26 1.30 hours
 
-CTE - Common table expression 
+CTE - Common table expression, Postgres reads the query in this sequence
+from & join > where > group by > having > select > distinct > order by > limit & offset hence select aliases don't work in where clause
+
+We use CTE for easy query formating and reading, but also so that we can create complex queries easier. It enables us to have reference temporary values in queries with their names in clauses such as WHERE and HAVING
+
+# 30/11/26
+
+If you are using group by on primary key we dont need to mention other columns that are being used in that query in the group by clause

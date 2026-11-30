@@ -38,13 +38,15 @@ GROUP BY f.id;
 SELECT f.name
 FROM fuel_types f
 LEFT JOIN tanks t ON f.id=t.fuel_type_id
-WHERE t.fuel_type_id IS NULL; 
+WHERE t.id IS NULL; 
 
 -- Most expensive fuel
 SELECT name
 FROM fuel_types
-ORDER BY price_per_litre DESC
-LIMIT 1;
+WHERE price_per_litre = (
+    SELECT MAX(price_per_litre)
+    FROM fuel_types
+);
 
 --Each tank's % full (current stock ÷ capacity × 100), rounded to 1 decimal
 SELECT tank_name , ROUND(((amount / max_capacity) * 100),1)||'%' AS per_filled 
