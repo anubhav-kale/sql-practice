@@ -53,6 +53,26 @@ from & join > where > group by > having > select > distinct > order by > limit &
 
 We use CTE for easy query formating and reading, but also so that we can create complex queries easier. It enables us to have reference temporary values in queries with their names in clauses such as WHERE and HAVING
 
-# 30/11/26
+# 30/11/26 1 hours
 
-If you are using group by on primary key we dont need to mention other columns that are being used in that query in the group by clause
+If you are using group by on primary key we dont need to mention other columns that are being used in that query in the group by clause as it identifies all rows uniquely for its table so all other coulmns have only one value per group.
+
+# 1/12/26 
+
+How does the database stop a nozzle from having two readings in the same shift?
+- The database can stop nozzle from having 2 readings in the same shift by adding a composite unique constraint or a composite primary key.
+
+How does it stop closing < opening?
+- It stops closing < opening by having a check constraint
+
+How does it stop the same shift (date + morning/night) being created twice?
+- It stops same shift being created by having a composite unique constraint on both the columnn
+
+Prices change. How will you know the price for last Tuesday's sales? Propose a design.
+- I will use a price ledger snapshot that will store the price of fuel at that time as a snapshot into each shift reading record
+
+Only use DEFAULT if its correct in every case and hence truely the default, dont use it to be efficient
+
+If the pump crosses midnight the date will be of the day shift was started
+
+The shift's opening reading should be equal to last shift's closing reading - this will be implemented in the app 
