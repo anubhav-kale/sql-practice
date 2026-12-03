@@ -1,5 +1,5 @@
 DROP TABLE IF EXISTS nozzle_readings;
-DROP TABLE IF EXISTS dsm_shifts;
+DROP TABLE IF EXISTS nozzle_assignments;
 DROP TABLE IF EXISTS shifts;
 DROP TABLE IF EXISTS employees;
 
@@ -25,14 +25,12 @@ CREATE TABLE shifts(
     CONSTRAINT unq_date_type UNIQUE (shift_date,shift_type)
 );
 
-CREATE TABLE dsm_shifts(
+CREATE TABLE nozzle_assignments(
     assignment_id INT PRIMARY KEY,
     employee_id INT NOT NULL REFERENCES employees,
     nozzle_id INT NOT NULL REFERENCES nozzles,
     shift_id INT NOT NULL REFERENCES shifts,
-    CONSTRAINT unq_emp_nozzle_shift UNIQUE (employee_id,nozzle_id,shift_id),
-    CONSTRAINT unq_emp_shift UNIQUE (employee_id,shift_id),
-    CONSTRAINT unq_emp_nozzle UNIQUE (employee_id,nozzle_id),
+    CONSTRAINT unq_emp_nozzle_shift UNIQUE (nozzle_id,shift_id)
 );
 
 CREATE TABLE nozzle_readings(
@@ -40,8 +38,8 @@ CREATE TABLE nozzle_readings(
     opening_reading DECIMAL(12,3) NOT NULL CHECK (opening_reading>=0),
     closing_reading DECIMAL(12,3) NOT NULL,
     unit_price DECIMAL(10,2) NOT NULL,
-    dsm_assigned INT REFERENCES dsm_shifts NOT NULL,
-    CONSTRAINT chk_valid_readings CHECK (opening_reading<=closing_reading)
+    assignment_id INT REFERENCES dsm_shifts UNIQUE NOT NULL,
+    CONSTRAINT chk_valid_readings CHECK (opening_reading<=closing_reading),
 );
 
 
