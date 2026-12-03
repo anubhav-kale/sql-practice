@@ -57,7 +57,7 @@ We use CTE for easy query formating and reading, but also so that we can create 
 
 If you are using group by on primary key we dont need to mention other columns that are being used in that query in the group by clause as it identifies all rows uniquely for its table so all other coulmns have only one value per group.
 
-# 1/12/26 
+# 1/12/26 2 hours
 
 How does the database stop a nozzle from having two readings in the same shift?
 - The database can stop nozzle from having 2 readings in the same shift by adding a composite unique constraint or a composite primary key.
@@ -76,3 +76,16 @@ Only use DEFAULT if its correct in every case and hence truely the default, dont
 If the pump crosses midnight the date will be of the day shift was started
 
 The shift's opening reading should be equal to last shift's closing reading - this will be implemented in the app 
+
+# 2/12/26 1 hour
+
+Check constraint only works on row level insertion, it can only check the columns of the current row being inserted 
+
+Manager assigns nozzle at the start of the day and the nozzles dont usually change every DSM has their assigned nozzles these change only when someone is on leave, which is infrequent.
+
+Nozzle right now cannot change hand mid-shift but this should be added.
+
+# 3/12/26 2 hour
+
+Only one DSM can be assigned to a nozzle per shift and one reading per nozzle for a shift.
+
