@@ -90,7 +90,7 @@ Nozzle right now cannot change hand mid-shift but this should be added.
 Only one DSM can be assigned to a nozzle per shift and one reading per nozzle for a shift.
 
 One DSM per nozzle per shift- 2 DSM on same shift - fails
-A DSM can have several nozzles should be allowed
-The same DSM on the same nozzle on different days must be allowed
-Only one reading per assignment
-Closing reading must be greater than opening reading
+A DSM can have several nozzles should be allowed - correct
+The same DSM on the same nozzle on different days must be allowed - correct
+Only one reading per assignment - correct
+Closing reading must be greater than opening reading - correct

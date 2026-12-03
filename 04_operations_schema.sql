@@ -30,7 +30,7 @@ CREATE TABLE nozzle_assignments(
     employee_id INT NOT NULL REFERENCES employees,
     nozzle_id INT NOT NULL REFERENCES nozzles,
     shift_id INT NOT NULL REFERENCES shifts,
-    CONSTRAINT unq_emp_nozzle_shift UNIQUE (nozzle_id,shift_id)
+    CONSTRAINT unq_nozzle_shift UNIQUE (nozzle_id,shift_id)
 );
 
 CREATE TABLE nozzle_readings(
@@ -38,8 +38,8 @@ CREATE TABLE nozzle_readings(
     opening_reading DECIMAL(12,3) NOT NULL CHECK (opening_reading>=0),
     closing_reading DECIMAL(12,3) NOT NULL,
     unit_price DECIMAL(10,2) NOT NULL,
-    assignment_id INT REFERENCES dsm_shifts UNIQUE NOT NULL,
-    CONSTRAINT chk_valid_readings CHECK (opening_reading<=closing_reading),
+    assignment_id INT REFERENCES nozzle_assignments UNIQUE NOT NULL,
+    CONSTRAINT chk_valid_readings CHECK (opening_reading<=closing_reading)
 );
 
 
