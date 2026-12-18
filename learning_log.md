@@ -94,3 +94,17 @@ A DSM can have several nozzles should be allowed - correct
 The same DSM on the same nozzle on different days must be allowed - correct
 Only one reading per assignment - correct
 Closing reading must be greater than opening reading - correct
+
+# 4/12/26 1.30 hour
+
+Identity columns are columns in PostreSQL which store serial numbers, these are paired with GENERATED ALWAYS AS so these assign automatic unique sequential numbers for the rows using a internal counter whereas typing IDs manually leaves the tracking, concurrency, collision prevention up to the user. 
+
+Serial wasn't an actual data type, it was a macro ran by PostgreSQL and often caused permission denied for sequence errors.
+
+# 17/12/26 2 hour 
+
+JOIN keeps only the rows that have data existing for both the tables for ON condition while LEFT JOIN creates null value wherever there is no data for the ON condition
+
+# 18/12/26
+
+Searching/Querying by name is acceptable for testing purposes, but if there are multiple entries with same name or duplicate entries, then it will cause issue with multiple entries and real world data 

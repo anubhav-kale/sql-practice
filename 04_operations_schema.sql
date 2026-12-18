@@ -11,7 +11,7 @@ CREATE TYPE employee_role AS ENUM('ADMIN','MANAGER','OPERATOR');
 
 
 CREATE TABLE employees(
-    employee_id INT PRIMARY KEY,
+    employee_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name TEXT NOT NULL,
     role employee_role NOT NULL,
     is_active BOOLEAN NOT NULL DEFAULT TRUE
@@ -19,14 +19,14 @@ CREATE TABLE employees(
 
 
 CREATE TABLE shifts(
-    shift_id INT PRIMARY KEY,
+    shift_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     shift_date DATE NOT NULL,
     shift_type shift_slot NOT NULL,
     CONSTRAINT unq_date_type UNIQUE (shift_date,shift_type)
 );
 
 CREATE TABLE nozzle_assignments(
-    assignment_id INT PRIMARY KEY,
+    assignment_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     employee_id INT NOT NULL REFERENCES employees,
     nozzle_id INT NOT NULL REFERENCES nozzles,
     shift_id INT NOT NULL REFERENCES shifts,
@@ -34,7 +34,7 @@ CREATE TABLE nozzle_assignments(
 );
 
 CREATE TABLE nozzle_readings(
-    reading_id INT PRIMARY KEY,
+    reading_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     opening_reading DECIMAL(12,3) NOT NULL CHECK (opening_reading>=0),
     closing_reading DECIMAL(12,3) NOT NULL,
     unit_price DECIMAL(10,2) NOT NULL,
